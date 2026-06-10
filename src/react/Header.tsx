@@ -1,4 +1,4 @@
-import { Maximize, Target, Volume2, VolumeX } from 'lucide-react';
+import { Maximize, Volume2, VolumeX } from 'lucide-react';
 
 export function Header({ isSoundOn = true, onToggleSound }: { isSoundOn?: boolean; onToggleSound?: () => void }) {
   const playClickSound = () => {

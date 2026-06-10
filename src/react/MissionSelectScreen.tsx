@@ -1,7 +1,7 @@
-import { Maximize, Volume2, Gamepad2, Target, MoveDown, Navigation, Beaker } from 'lucide-react';
+import { Gamepad2, Target, MoveDown, Navigation, Beaker } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -90,7 +90,7 @@ export function MissionSelectScreen({ onStart, isSoundOn = true, isOpening = tru
       if (isSoundOn) {
         const playPromise = audioRef.current.play();
         if (playPromise !== undefined) {
-          playPromise.catch(e => {
+          playPromise.catch(() => {
             console.log('Autoplay prevented. Waiting for user interaction...');
             // If autoplay is blocked, wait for the first click anywhere to start the music
             const startAudio = () => {
